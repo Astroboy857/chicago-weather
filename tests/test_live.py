@@ -46,7 +46,8 @@ def test_late_model_waits_then_falls_back_and_is_flagged():
     assert pd.isna(row["ecmwf"]) and 69 < row["ours"] < 71
 
 
-def test_no_airport_reports_uses_the_raw_average():
+def test_no_airport_reports_waits_then_uses_the_raw_average():
+    assert issue(15, observations=False).empty
     assert issue(11, observations=False).iloc[0]["method"] == "average_raw"
 
 
@@ -103,3 +104,13 @@ def test_missing_forecast_table_makes_no_forecast():
     target = NOW.floor("h") + pd.Timedelta(hours=5)
     out = live.predict_station("ORD", [target], NOW, empty, pd.Series(dtype=float), {}, MODEL, pd.Series(dtype=float))
     assert out.empty
+
+
+def test_due_catches_up_on_skipped_daily_and_weekly_jobs(tmp_path, monkeypatch):
+    monkeypatch.setattr(live, "LIVE", tmp_path)
+    assert live.due(NOW) == ["hourly", "daily", "weekly"]
+    (tmp_path / "latest.json").write_text('{"scored_at": "2026-06-10T01:00:00Z"}')
+    (tmp_path / "retrain_log.csv").write_text("checked_at\n2026-06-08T00:00:00Z\n")
+    assert live.due(NOW) == ["hourly"]
+    assert live.due(NOW + pd.Timedelta(days=1)) == ["hourly", "daily"]
+    assert live.due(NOW + pd.Timedelta(days=9)) == ["hourly", "daily", "weekly"]

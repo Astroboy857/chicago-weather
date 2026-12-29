@@ -99,13 +99,18 @@ September 2026, ran 0.3 F warm, and its range held only 74% in spring.
 
 ## Phase 4: running by itself
 
-GitHub Actions runs `live.py` on a schedule (`.github/workflows/live.yml`):
+GitHub Actions (`.github/workflows/live.yml`) starts three times an hour and runs
+whatever is due:
 
-| When (UTC) | Job | What it does |
+| Job | When | What it does |
 |---|---|---|
-| Every hour at :17 | `hourly` | Predicts the hour 15 hours ahead, and any hours a skipped run missed |
-| Daily at 11:41 | `daily` | Compares past predictions with actual temperatures |
-| Mondays at 12:53 | `weekly` | Runs the tests, retrains, and compares old and new models |
+| `hourly` | Every start | Predicts the hour 15 hours ahead, plus any hours missed |
+| `daily` | First start of each UTC day | Compares past predictions with actual temperatures |
+| `weekly` | 7 days after the last one | Runs the tests, retrains, compares old and new models |
+
+GitHub often delays or skips scheduled runs, so there are spare starts, and every
+start checks what is overdue. If the schedule stops for more than about 14 hours,
+some hours will have no prediction.
 
 Code is on the `main` branch. Everything the jobs write is on the `data` branch,
 including `latest.json`, the one file the app reads.
@@ -118,7 +123,7 @@ including `latest.json`, the one file the app reads.
   ahead, then use the average of the remaining corrected models. That hour is flagged
   and has no likely range.
 - **No airport reports.** Without them we can't correct the models, so we use the
-  plain average and flag it.
+  plain average and flag it. We wait until 12 hours ahead here too.
 - **Retraining.** The new model trains on everything except the last 28 days, then
   both models are compared on those 28 days. The new one goes live only if it wins.
   Every decision is in `retrain_log.csv`.

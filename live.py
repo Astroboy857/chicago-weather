@@ -3,6 +3,7 @@
 python live.py hourly   issue new predictions and publish live/latest.json
 python live.py daily    compare past predictions with what happened
 python live.py weekly   retrain; promote only if better on unseen recent data
+python live.py due      print which of these jobs should run now
 
 Files in live/ (the `data` branch on GitHub):
   predictions/YYYY-MM.csv  one row per station and target hour, append-only
@@ -14,7 +15,6 @@ Files in live/ (the `data` branch on GitHub):
 import itertools
 import json
 import sys
-import time
 from concurrent.futures import ThreadPoolExecutor
 from datetime import timedelta
 
@@ -29,7 +29,7 @@ from config import ISSUE_HOURS, MODELS, ROOT, STATIONS, TEST_START
 LIVE = ROOT / "live"
 HOUR = pd.Timedelta(hours=1)
 HISTORY_DAYS = 34  # enough for the 30-day bias correction
-WAIT_UNTIL = 12  # if a model is late, wait until 12 hours ahead, then fall back
+WAIT_UNTIL = 12  # if a source is down, wait until 12 hours ahead, then fall back
 HOLDOUT_DAYS = 28
 COLUMNS = ["issued_at", "target", "station", "ours", "low", "high", "method", "missing",
            "average_fixed", *MODELS, "nbm_latest", "trained_through"]
@@ -140,16 +140,14 @@ def newest_nbm(station, now, problems):
 
 
 def recent_observations(first, now, problems):
-    tables = []
-    for station in STATIONS:
-        try:
-            text = fetch.request_text(fetch.OBS_URL, fetch.observation_params(station, first, now.date()),
-                                      fetch.check_observations, f"{station} observations", **QUICK)
-            tables.append(fetch.parse_observations(text))
-        except (RuntimeError, ValueError) as error:
-            problems.append(str(error))
-        time.sleep(2)
-    return pd.concat(tables) if tables else pd.DataFrame(columns=["time", "station", "actual", "reported"])
+    """Both airports in one request, which is what the Mesonet asks for."""
+    try:
+        text = fetch.request_text(fetch.OBS_URL, fetch.observation_params(list(STATIONS), first, now.date()),
+                                  fetch.check_observations, "airport reports", **QUICK)
+        return fetch.parse_observations(text)
+    except (RuntimeError, ValueError) as error:
+        problems.append(str(error))
+        return pd.DataFrame(columns=["time", "station", "actual", "reported"])
 
 
 # ---------- hourly ----------
@@ -173,8 +171,9 @@ def predict_station(station, targets, now, forecasts, actual, runs, live, nbm_no
     rows = []
     for target in targets:
         missing = [m for m in MODELS if pd.isna(temp.loc[target, m])]
-        late = missing and target - now > WAIT_UNTIL * HOUR
-        if late or len(missing) == len(MODELS):
+        no_reports = corrected.loc[target].isna().all()
+        can_wait = target - now > WAIT_UNTIL * HOUR
+        if len(missing) == len(MODELS) or (can_wait and (missing or no_reports)):
             continue  # a later run may fill the gap in time
         row = {"issued_at": now.floor("s"), "target": target, "station": station,
                "missing": " ".join(missing), **temp.loc[target], "nbm_latest": nbm_now.get(target),
@@ -183,7 +182,7 @@ def predict_station(station, targets, now, forecasts, actual, runs, live, nbm_no
         if not missing and pd.notna(x.loc[target, "base"]):
             row.update(method="ai", ours=guess.loc[target, "ai"], low=guess.loc[target, "low"],
                        high=guess.loc[target, "high"])
-        elif corrected.loc[target].notna().any():
+        elif not no_reports:
             row.update(method="average_corrected", ours=corrected.loc[target].mean())
         else:  # no airport reports to correct with
             row.update(method="average_raw", ours=temp.loc[target].mean())
@@ -231,7 +230,7 @@ def daily():
         if len(new):
             append(LIVE / "outcomes.csv", new[["target", "station", "actual"]].sort_values(["target", "station"]))
         print(f"scored {len(new)} of {len(open_rows)} open predictions")
-    publish(now, problems)
+    publish(now, problems, scored=not problems)
 
 
 def scoreboard(saved, outcomes, now):
@@ -274,7 +273,7 @@ def stamp(time_):
     return time_.strftime("%Y-%m-%dT%H:%M:%SZ")
 
 
-def publish(now, problems, observations=None):
+def publish(now, problems, observations=None, scored=False):
     """Write the small JSON file the app reads."""
     path = LIVE / "latest.json"
     old = json.loads(path.read_text()) if path.exists() else {}
@@ -291,9 +290,10 @@ def publish(now, problems, observations=None):
              "method": r.method, "missing": r.missing.split() if isinstance(r.missing, str) else [],
              "issued_at": stamp(r.issued_at)} for r in ahead.itertuples()]}
     if observations is None:  # daily and weekly jobs don't check the forecast sources
-        problems = old.get("problems", []) + problems
+        problems = list(dict.fromkeys(old.get("problems", []) + problems))
     body = {
         "updated_at": stamp(now), "units": "F", "stations": stations, "problems": problems,
+        "scored_at": stamp(now) if scored else old.get("scored_at"),
         "scoreboard": scoreboard(saved, outcomes, now),
         "model_trained_through": str(joblib.load(LIVE / "model.joblib")["trained_through"]),
         "credit": "Weather data by Open-Meteo.com (CC BY 4.0), modified by combining models. "
@@ -352,6 +352,29 @@ def weekly():
     publish(utc_now(), [])
 
 
+# ---------- what to run ----------
+
+def due(now=None):
+    """Jobs that should run now.
+
+    GitHub delays and skips scheduled runs, so we don't rely on a separate daily or
+    weekly schedule. Every run asks what is overdue instead.
+    """
+    now = now or utc_now()
+    jobs = ["hourly"]
+    path, log = LIVE / "latest.json", LIVE / "retrain_log.csv"
+    scored_at = json.loads(path.read_text()).get("scored_at") if path.exists() else None
+    if scored_at is None or pd.Timestamp(scored_at).date() < now.date():
+        jobs.append("daily")
+    checked = pd.to_datetime(pd.read_csv(log)["checked_at"], utc=True).max() if log.exists() else None
+    if checked is None or now - checked >= timedelta(days=7):
+        jobs.append("weekly")
+    return jobs
+
+
 if __name__ == "__main__":
     truststore.inject_into_ssl()
-    {"hourly": hourly, "daily": daily, "weekly": weekly}[sys.argv[1]]()
+    if sys.argv[1] == "due":
+        print(*due())
+    else:
+        {"hourly": hourly, "daily": daily, "weekly": weekly}[sys.argv[1]]()
