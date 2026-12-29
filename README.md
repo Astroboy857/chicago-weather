@@ -3,7 +3,10 @@
 Goal: hourly temperature forecasts for O'Hare (ORD) and Midway (MDW) that are
 measurably more accurate than any single weather model.
 
-Status: all five phases are built. The AI model passed its 2026 test and runs live.
+Status: **paused on 2026-12-29.** All five phases are built and the AI model passed its
+2026 test, but the scheduled jobs are off, so the app has no new forecasts. To resume:
+`gh workflow enable live.yml`, then `gh workflow run live.yml`. Still unproven: whether
+GitHub starts the schedule reliably (it managed one automatic run on the first day).
 Forecasts are issued **15 hours** before the hour they predict.
 
 ## Setup
