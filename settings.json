@@ -1,0 +1,8 @@
+{
+  "params": {
+    "max_leaf_nodes": 15,
+    "min_samples_leaf": 400
+  },
+  "trees": 200,
+  "widen": 0.325475521143389
+}

@@ -1,0 +1,61 @@
+name: live
+# Code lives on `main`. Predictions, scores and the app's JSON live on `data`.
+
+on:
+  schedule:
+    - cron: "17 * * * *"   # hourly: new predictions
+    - cron: "41 11 * * *"  # daily: score past predictions
+    - cron: "53 12 * * 1"  # weekly (Monday): retrain
+  workflow_dispatch:
+    inputs:
+      job:
+        type: choice
+        options: [hourly, daily, weekly]
+        default: hourly
+
+permissions:
+  contents: write
+
+concurrency:  # one job at a time, so two jobs never write together
+  group: live
+  cancel-in-progress: false
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      JOB: ${{ inputs.job || (github.event.schedule == '41 11 * * *' && 'daily') || (github.event.schedule == '53 12 * * 1' && 'weekly') || 'hourly' }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/checkout@v7
+        with:
+          ref: data
+          path: live
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.14"
+          cache: pip
+      - run: pip install -q -r requirements.txt
+      - name: Keep finished years of history between weekly runs
+        if: env.JOB == 'weekly'
+        uses: actions/cache@v6
+        with:
+          path: data/raw/*/*-12-31.*
+          key: history-v1
+      - name: Tests
+        if: env.JOB == 'weekly'
+        run: python -m pytest -q
+      - run: python live.py "$JOB"
+      - name: Save to the data branch
+        working-directory: live
+        run: |
+          git add -A
+          if git diff --cached --numstat -- predictions outcomes.csv | awk '$2 > 0 { found = 1 } END { exit !found }'; then
+            echo "A saved prediction or outcome was changed. Refusing to publish."
+            exit 1
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git diff --cached --quiet || git commit -q -m "$JOB $(date -u +%FT%H:%MZ)"
+          git push -q origin HEAD:data
