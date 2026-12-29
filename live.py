@@ -130,7 +130,7 @@ def newest_nbm(station, now, problems):
               "start_date": now.date(), "end_date": (now + timedelta(days=1)).date(),
               "timezone": "GMT", "temperature_unit": "fahrenheit"}
     try:
-        text = fetch.request_text("https://api.open-meteo.com/v1/forecast", params, lambda t: None,
+        text = fetch.request_text(fetch.FORECAST_URL, params, lambda t: None,
                                   f"{station} newest nbm", **QUICK)
         hourly = json.loads(text)["hourly"]
         return pd.Series(hourly["temperature_2m"], pd.to_datetime(hourly["time"], utc=True), dtype=float)
