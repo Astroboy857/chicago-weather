@@ -1,4 +1,4 @@
-# Chicago Weather
+# wethr
 
 Goal: hourly temperature forecasts for O'Hare (ORD) and Midway (MDW) that are
 measurably more accurate than any single weather model.

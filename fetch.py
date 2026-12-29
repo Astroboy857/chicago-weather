@@ -30,7 +30,7 @@ LEAD_DAYS = (1, 2)  # model runs started at least 24 h / 48 h before the target
 PAUSE = 4  # seconds after each download; both services ask for gentle use
 
 
-def request_text(url, params, check, name, waits=(0, 15, 60), timeout=90):
+def request_text(url, params, check, name, waits=(0, 5, 15, 60), timeout=20):
     """Download text, retrying when the service is busy or unreachable."""
     problem = None
     for wait in waits:
