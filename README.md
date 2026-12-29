@@ -3,7 +3,7 @@
 Goal: hourly temperature forecasts for O'Hare (ORD) and Midway (MDW) that are
 measurably more accurate than any single weather model.
 
-Status: Phases 1-4 are done. The AI model passed its 2026 test and runs live.
+Status: all five phases are built. The AI model passed its 2026 test and runs live.
 Forecasts are issued **15 hours** before the hour they predict.
 
 ## Setup
@@ -138,8 +138,28 @@ private repo the jobs would use up GitHub's monthly allowance. GitHub may delay 
 skip scheduled runs when busy, and turns schedules off after 60 days without activity
 in the repository. Failed runs show up in the Actions tab.
 
+## Phase 5: iPhone app
+
+Open `ios/wethr.xcodeproj` in Xcode and press Run (iOS 26 or later). To run it on a
+real iPhone, pick your team under Signing & Capabilities and change the bundle ID from
+`com.example.wethr` to your own. After editing `ios/project.yml`, run `xcodegen` in `ios/`.
+
+```bash
+xcodebuild test -project ios/wethr.xcodeproj -scheme wethr \
+  -destination 'platform=iOS Simulator,name=iPhone 17e'
+```
+
+- **Forecast** and the **scoreboard** come from `latest.json`. The last good copy is
+  saved on the phone, and shown with its age when offline or over 6 hours old.
+- **Current temperature** is the newer of the National Weather Service reading and the
+  one in `latest.json`, because our jobs can run hours apart.
+- **Alerts** come straight from the National Weather Service and are shown word for
+  word. A failed check says so; it never looks like "no alerts".
+- **Scoreboard** counts both airports, and marks each day a single model beat us.
+
 ## Data sources
 
 - Forecasts: [Open-Meteo](https://open-meteo.com/) (CC BY 4.0; free tier is for
   non-commercial use), from NOAA, ECMWF, DWD and the Canadian Weather Service.
+- Alerts and current temperature: [National Weather Service](https://www.weather.gov/).
 - Observations: [Iowa Environmental Mesonet](https://mesonet.agron.iastate.edu/).

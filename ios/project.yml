@@ -1,0 +1,30 @@
+name: wethr
+options:
+  deploymentTarget: { iOS: "26.0" }
+settings:
+  SWIFT_VERSION: "6.0"
+  GENERATE_INFOPLIST_FILE: YES
+targets:
+  wethr:
+    type: application
+    platform: iOS
+    sources: [wethr]
+    settings:
+      PRODUCT_BUNDLE_IDENTIFIER: com.example.wethr
+      MARKETING_VERSION: "1.0"
+      CURRENT_PROJECT_VERSION: "1"
+      TARGETED_DEVICE_FAMILY: "1"
+      INFOPLIST_KEY_UILaunchScreen_Generation: YES
+      INFOPLIST_KEY_UISupportedInterfaceOrientations: UIInterfaceOrientationPortrait
+      INFOPLIST_KEY_LSApplicationCategoryType: public.app-category.weather
+      ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+      ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
+  wethrTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources: [wethrTests]
+    dependencies: [target: wethr]
+schemes:
+  wethr:
+    build: { targets: { wethr: all } }
+    test: { targets: [wethrTests] }

@@ -1,0 +1,456 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		0AA7C6F4F8235D24D1927FA6 /* Feed.swift in Sources */ = {isa = PBXBuildFile; fileRef = E7633F36E6DB98B32AF9AC90 /* Feed.swift */; };
+		2D89B0A4DD17E4802E8663AF /* WethrApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = C5FF476CFA03CD2A3290F4EC /* WethrApp.swift */; };
+		446262ADDD480B1C3B870157 /* alerts.json in Resources */ = {isa = PBXBuildFile; fileRef = 0FA2E6CD2CA18166FA03DBFF /* alerts.json */; };
+		5E1BADE668004C9BAB2239CA /* ScoreboardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = EF56362F1033CB8233CD80C4 /* ScoreboardView.swift */; };
+		618D50370C24CCBE956678C1 /* AlertViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7C2CB6D2B468C48B4C26A5AC /* AlertViews.swift */; };
+		61AFC5F22F473A36CCCECB80 /* ForecastView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F195643845F29B5574D5FD62 /* ForecastView.swift */; };
+		635C4E56E5D97DE5D27CA13E /* WeatherStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 322489A747E852992918AB97 /* WeatherStore.swift */; };
+		63E2F43FE930C1780C41D405 /* WeatherService.swift in Sources */ = {isa = PBXBuildFile; fileRef = E18B5EBDF4D6F9E41ED263D6 /* WeatherService.swift */; };
+		95474CA673717D108A7F7E7F /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 707E8AFE9D9193EED89A5DE8 /* Assets.xcassets */; };
+		978B76DE84CD3046BF315F96 /* latest.json in Resources */ = {isa = PBXBuildFile; fileRef = C9BE10A6DF9CDC153CF0B401 /* latest.json */; };
+		D533C9F123F54C6EAB2C0A41 /* AboutView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F15885F1699B38950B7100D1 /* AboutView.swift */; };
+		F1E1001BC3E12821FDFAA4EF /* WethrTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 421F9AD880F189222CB61819 /* WethrTests.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		D18E944714DDAF21D7F668B3 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 52CEF3390CAD61B5AE74CC88 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 98B0B7342B06F61BD4DC6EBA;
+			remoteInfo = wethr;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXFileReference section */
+		0FA2E6CD2CA18166FA03DBFF /* alerts.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = alerts.json; sourceTree = "<group>"; };
+		322489A747E852992918AB97 /* WeatherStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WeatherStore.swift; sourceTree = "<group>"; };
+		421F9AD880F189222CB61819 /* WethrTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WethrTests.swift; sourceTree = "<group>"; };
+		707E8AFE9D9193EED89A5DE8 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		7C2CB6D2B468C48B4C26A5AC /* AlertViews.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AlertViews.swift; sourceTree = "<group>"; };
+		BC38478136C9BCD0623BDB09 /* wethr.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = wethr.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		C5FF476CFA03CD2A3290F4EC /* WethrApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WethrApp.swift; sourceTree = "<group>"; };
+		C9BE10A6DF9CDC153CF0B401 /* latest.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = latest.json; sourceTree = "<group>"; };
+		D37B42F34D392B0BBC4FA816 /* wethrTests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = wethrTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		E18B5EBDF4D6F9E41ED263D6 /* WeatherService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WeatherService.swift; sourceTree = "<group>"; };
+		E7633F36E6DB98B32AF9AC90 /* Feed.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Feed.swift; sourceTree = "<group>"; };
+		EF56362F1033CB8233CD80C4 /* ScoreboardView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScoreboardView.swift; sourceTree = "<group>"; };
+		F15885F1699B38950B7100D1 /* AboutView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AboutView.swift; sourceTree = "<group>"; };
+		F195643845F29B5574D5FD62 /* ForecastView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ForecastView.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXGroup section */
+		178E644E4EDDF660EFDD8584 /* Fixtures */ = {
+			isa = PBXGroup;
+			children = (
+				0FA2E6CD2CA18166FA03DBFF /* alerts.json */,
+				C9BE10A6DF9CDC153CF0B401 /* latest.json */,
+			);
+			path = Fixtures;
+			sourceTree = "<group>";
+		};
+		228F3BBEECC836DD23A65E84 /* wethrTests */ = {
+			isa = PBXGroup;
+			children = (
+				421F9AD880F189222CB61819 /* WethrTests.swift */,
+				178E644E4EDDF660EFDD8584 /* Fixtures */,
+			);
+			path = wethrTests;
+			sourceTree = "<group>";
+		};
+		290AA597CD265D8997A85EDA = {
+			isa = PBXGroup;
+			children = (
+				AFC0669286B6AD278F6A34FC /* wethr */,
+				228F3BBEECC836DD23A65E84 /* wethrTests */,
+				464B3D8D3832BB7F82564976 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		464B3D8D3832BB7F82564976 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				BC38478136C9BCD0623BDB09 /* wethr.app */,
+				D37B42F34D392B0BBC4FA816 /* wethrTests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		AFC0669286B6AD278F6A34FC /* wethr */ = {
+			isa = PBXGroup;
+			children = (
+				F15885F1699B38950B7100D1 /* AboutView.swift */,
+				7C2CB6D2B468C48B4C26A5AC /* AlertViews.swift */,
+				707E8AFE9D9193EED89A5DE8 /* Assets.xcassets */,
+				E7633F36E6DB98B32AF9AC90 /* Feed.swift */,
+				F195643845F29B5574D5FD62 /* ForecastView.swift */,
+				EF56362F1033CB8233CD80C4 /* ScoreboardView.swift */,
+				E18B5EBDF4D6F9E41ED263D6 /* WeatherService.swift */,
+				322489A747E852992918AB97 /* WeatherStore.swift */,
+				C5FF476CFA03CD2A3290F4EC /* WethrApp.swift */,
+			);
+			path = wethr;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		214D07F203B7D59253CFCC3D /* wethrTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 3A3189815E4F292B6F778A77 /* Build configuration list for PBXNativeTarget "wethrTests" */;
+			buildPhases = (
+				589A6DBD04639F29B9614A11 /* Sources */,
+				B6BC4027F77A70180E4DFF14 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				10D9F770CD7782DF55039085 /* PBXTargetDependency */,
+			);
+			name = wethrTests;
+			packageProductDependencies = (
+			);
+			productName = wethrTests;
+			productReference = D37B42F34D392B0BBC4FA816 /* wethrTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+		98B0B7342B06F61BD4DC6EBA /* wethr */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 6E6688E30F83843F7D7669E5 /* Build configuration list for PBXNativeTarget "wethr" */;
+			buildPhases = (
+				861A4E162829202F1FBB2C2F /* Sources */,
+				224F1EB0954E1A3667EE5531 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = wethr;
+			packageProductDependencies = (
+			);
+			productName = wethr;
+			productReference = BC38478136C9BCD0623BDB09 /* wethr.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		52CEF3390CAD61B5AE74CC88 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1600;
+				TargetAttributes = {
+				};
+			};
+			buildConfigurationList = 9754E32361DDB5E9D44BCA2B /* Build configuration list for PBXProject "wethr" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+			);
+			mainGroup = 290AA597CD265D8997A85EDA;
+			minimizedProjectReferenceProxies = 1;
+			preferredProjectObjectVersion = 77;
+			productRefGroup = 464B3D8D3832BB7F82564976 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				98B0B7342B06F61BD4DC6EBA /* wethr */,
+				214D07F203B7D59253CFCC3D /* wethrTests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		224F1EB0954E1A3667EE5531 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				95474CA673717D108A7F7E7F /* Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		B6BC4027F77A70180E4DFF14 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				446262ADDD480B1C3B870157 /* alerts.json in Resources */,
+				978B76DE84CD3046BF315F96 /* latest.json in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		589A6DBD04639F29B9614A11 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				F1E1001BC3E12821FDFAA4EF /* WethrTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		861A4E162829202F1FBB2C2F /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				D533C9F123F54C6EAB2C0A41 /* AboutView.swift in Sources */,
+				618D50370C24CCBE956678C1 /* AlertViews.swift in Sources */,
+				0AA7C6F4F8235D24D1927FA6 /* Feed.swift in Sources */,
+				61AFC5F22F473A36CCCECB80 /* ForecastView.swift in Sources */,
+				5E1BADE668004C9BAB2239CA /* ScoreboardView.swift in Sources */,
+				63E2F43FE930C1780C41D405 /* WeatherService.swift in Sources */,
+				635C4E56E5D97DE5D27CA13E /* WeatherStore.swift in Sources */,
+				2D89B0A4DD17E4802E8663AF /* WethrApp.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		10D9F770CD7782DF55039085 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 98B0B7342B06F61BD4DC6EBA /* wethr */;
+			targetProxy = D18E944714DDAF21D7F668B3 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		1912C50EAA82D57FB2896CB8 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 6.0;
+			};
+			name = Release;
+		};
+		442E5171307D334EAB2026DA /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				CURRENT_PROJECT_VERSION = 1;
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.weather";
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.example.wethr;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+		5BF252F4DBA84C55746E2ABB /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/wethr.app/wethr";
+			};
+			name = Debug;
+		};
+		88D50A48E80D30C4D7EEC6CC /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/wethr.app/wethr";
+			};
+			name = Release;
+		};
+		D9E68ED7EEE102AFD6DC4C5A /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 6.0;
+			};
+			name = Debug;
+		};
+		FFB493DBB40AD8F16CA0DB80 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				CURRENT_PROJECT_VERSION = 1;
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.weather";
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.example.wethr;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		3A3189815E4F292B6F778A77 /* Build configuration list for PBXNativeTarget "wethrTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				5BF252F4DBA84C55746E2ABB /* Debug */,
+				88D50A48E80D30C4D7EEC6CC /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		6E6688E30F83843F7D7669E5 /* Build configuration list for PBXNativeTarget "wethr" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				442E5171307D334EAB2026DA /* Debug */,
+				FFB493DBB40AD8F16CA0DB80 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		9754E32361DDB5E9D44BCA2B /* Build configuration list for PBXProject "wethr" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				D9E68ED7EEE102AFD6DC4C5A /* Debug */,
+				1912C50EAA82D57FB2896CB8 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 52CEF3390CAD61B5AE74CC88 /* Project object */;
+}
